@@ -2,6 +2,8 @@
 
 **BASCO — Music Box Reference System** (Frank Basco Project)
 
+*In memory of Francis Daniel “Frank” Basco, December 3, 1934 – October 11, 2025.*
+
 Look up TMC music box items, match their tunes to Sankyo movement stock numbers, identify codes stamped on movements, and check stock and eBay listings. It works offline once downloaded (the Listen buttons stream sound samples from BetterMusicBoxes.com and need internet).
 
 ## Use it in your browser
@@ -23,6 +25,13 @@ Look up TMC music box items, match their tunes to Sankyo movement stock numbers,
 - `specs` / `suppliers`
 - `what isn't on ebay`
 - `HELP`
+
+## About Frank
+BASCO also tells you about the man it's named for. Type `ABOUT FRANK`, or ask in plain English:
+- `when was Frank born` / `how long was Frank sober`
+- `where did Frank work` / `tell me about Frank's family`
+- `Frank music` / `Frank library` / `Frank wisdom` / `Frank timeline`
+- `CARDFILE` (his old Windows Cardfile decks; private contact, financial and medical cards are not included)
 
 Or click the menu on the left. "Full spreadsheet" shows every tab of the reference workbook, and "Download Excel file" saves it.
 

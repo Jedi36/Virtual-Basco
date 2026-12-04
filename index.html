@@ -134,7 +134,17 @@
       <button data-cmd="PARTS"><span class="k">P</span><span>Sankyo parts</span></button>
       <button data-cmd="EXPORT"><span class="k">X</span><span>Download Excel file</span></button>
       <button data-cmd="HELP"><span class="k">?</span><span>Help</span></button>
-      <div class="hint">Or type a question, like <i>what do I have in stock</i> or <i>what plays Tea for Two</i>, and press Enter. Click any <span class="lnk">underlined</span> value to look it up.</div>
+      <h3 style="margin-top:14px">FRANK BASCO · 1934–2025</h3>
+      <button data-cmd="ABOUT FRANK"><span class="k">A</span><span>About Frank</span></button>
+      <button data-ask="FRANK" data-prompt="ASK ANYTHING ABOUT FRANK (e.g. when was he born, where did he work, his family):"><span class="k">F</span><span>Ask about Frank</span></button>
+      <button data-cmd="FRANK TIMELINE"><span class="k">T</span><span>His life, year by year</span></button>
+      <button data-cmd="FRANK CAREER"><span class="k">R</span><span>His career (résumé)</span></button>
+      <button data-cmd="FRANK FAMILY"><span class="k">Y</span><span>His family</span></button>
+      <button data-cmd="FRANK LIBRARY"><span class="k">B</span><span>His books &amp; collections</span></button>
+      <button data-cmd="FRANK MUSIC"><span class="k">C</span><span>His music</span></button>
+      <button data-cmd="CARDFILE"><span class="k">K</span><span>His Cardfile</span></button>
+      <button data-cmd="FRANK WISDOM"><span class="k">W</span><span>His wisdom &amp; humor</span></button>
+      <div class="hint">Or type a question, like <i>what do I have in stock</i>, <i>what plays Tea for Two</i> or <i>when was Frank born</i>, and press Enter. Click any <span class="lnk">underlined</span> value to look it up.</div>
     </nav>
     <main id="out" aria-live="polite"></main>
   </div>
@@ -223,6 +233,7 @@ const C = {};
 
 C.HELP = () => `
 <div class="title">How to use BASCO</div>
+<div class="note">In memory of Frank Basco, December 3, 1934 – October 11, 2025. ${L("ABOUT FRANK","Read about Frank")}.${frankToday() ? " " + esc(frankToday()) : ""}</div>
 <div class="card">
 Click a menu item on the left, <b>or</b> type in the box at the bottom and press <b>Enter</b>.<br><br>
 ${table(["Type this","What it does"], [
@@ -246,6 +257,11 @@ ${table(["Type this","What it does"], [
  ["SHEETS","Every tab of the spreadsheet, filterable"],
  ["EXPORT","Download the Excel file"],
  ["CLEAR","Clear the screen"],
+ ["ABOUT FRANK","Who Frank Basco was: birthday, sobriety date, his passing, highlights"],
+ ["WHEN WAS FRANK BORN","Ask anything about Frank in plain English"],
+ ["FRANK TIMELINE / CAREER / FAMILY","His life year by year, his résumé, his family"],
+ ["FRANK LIBRARY / MUSIC / WISDOM","His books, CDs, advice and humor"],
+ ["CARDFILE  /  CARDFILE AIRLINES","Frank's old Windows Cardfile decks"],
 ], r => [esc(r[0]), esc(r[1])])}
 <div class="note">Not sure what to type? Type anything — BASCO searches everything.</div>
 <div class="note">Before ordering a replacement movement, open one unit and count the teeth on the comb. Sankyo numbers here are for the standard 18-note movement.</div>
@@ -482,6 +498,234 @@ C.EXPORT = () => {
   return `<div class="title">Download</div><div class="note">Sankyo_TMC_Cross_Reference.xlsx saved to your Downloads folder.</div>`;
 };
 
+/* ================= FRANK BASCO ARCHIVE ================= */
+/* Sources: Frank's cardfile & documents (Archive.zip), Frank Basco Master Handoff (Dec 4, 2026), family.
+   Private items (SSNs, card numbers, passwords, private contact details, finances, medical) deliberately left out. */
+const F = {
+  name: "Francis Daniel “Frank” Basco",
+  born: "1934-12-03", sober: "1978-04-12", died: "2025-10-11", diedTime: "5:52 PM",
+  decks: [{"name": "AIRLINES", "count": 15, "desc": "Airline reservation and frequent-flyer phone numbers", "mode": "open", "cards": [["Alaska Airlines", "1-800-426-0333  USA & Canada\n\n1-800-654-5669  Frequent Flyer"], ["American", "1-800-235-9292  USA, Canada & Mexico\n\n1-800-882-8880  Frequent Flyer"], ["British Airways", "1-800-247-9297  USA\n\n1-800-955-2748  Frequent Flyer"], ["Continental", "1-800-525-0280  USA, Canada & Mexico\n\n1-800-621-7467  Frequent Flyer"], ["Delta", "1-800-221-1212  USA & Eastern Canada\n\n1-800-843-9378  Western Canada\n\n1-404-715-2999  Sky Miles Service"], ["Iceland Air", "1-800-223-5500"], ["KLM - Royal Dutch Airlines", "1-800-374-7747  USA"], ["Lufthansa German Airlines", "1-800-645-3880  USA\n\n1-800-581-6400  Frequent Flyer"], ["Northwest", "1-800-225-2525  USA & Canada\n\n1-800-447-4747  Mexico & International\n\n1-800-447-3757  Frequent Flyer"], ["Quantas Airways", "1-800-227-4500  USA & Canada"], ["SAS - Scandinavian Airlines", "1-800-221-2350  USA & Canada\n\n10800-437-5807  Frequent Flyer"], ["Southwest", "1-800-435-9792  USA\n\n1-800-445-5764  Frequent Flyer"], ["Swissair", "1-800-221-4750  USA\n\n1-800-221-8125  Frequent Flyer"], ["TWA - Trans World Airline", "1-800-221-2000  USA\n\n1-800-325-4815  Frequent Flyer"], ["United", "1-800-241-6522  USA & Canada\n\n1-800-538-2929  Mexico & International\n\n1-800-421-4655  Frequent Flyer"]]}, {"name": "CARENTAL", "count": 3, "desc": "Rental car companies", "mode": "open", "cards": [["Alamo", ""], ["Avis", "1-800-331-1212"], ["National", "1-800-227-7368"]]}, {"name": "SHUTTLE", "count": 4, "desc": "LAX airport shuttles", "mode": "open", "cards": [["LAX - Airtrans Express", "1-800-870-7474\n1-213-221-3332\n1-310-410-0800"], ["LAX - Shuttle One", "1-800-400-7488"], ["LAX - SuperShuttle", "1-213-775-6600 LA\n1-310-782-6600 LA\n1-562-498-6670 LA\n\n1-714-517-6600 Orange County\n1-909-428-6600 San Gabriel/Inland Empire\n1-818-556-6600 Ventura"], ["LAX - Xpress Shuttle", "8939 S. Sepulveda Blvd.  suite 514\nLos Angeles, CA 90045\n\n1-800-427-7483\n1-800-499-2378\n1-310-641-8000\n1-310-216-3336"]]}, {"name": "WEB", "count": 16, "desc": "His bookmarked websites (late 1990s)", "mode": "open", "cards": [["AT&T 800 numbers", "www.tollfree.att.net/dir800"], ["California Government", "www.ca.gov"], ["DELL - Computers", "www.dell.com/direct"], ["DVD ROM - Crutchfield", "Crutchfield\nPO Box 9041\nCharlottesville, VA 22906 - 9041\n\nwww.crutchfield.com/music"], ["E-mail addresses", "www.Four11.com"], ["Federal Express", "www.fedex.com"], ["Freeway Conditions", "www.scubed.com/caltrans/la/la_big_map.shtml"], ["Insurance News Network", "www.insure.com"], ["Library of Congress - re: web business", "www.lcweb.loc.gov/internet/net-business.html"], ["List of Internet Service Providers", "www.thelist.com"], ["SEC filings", "edgar.stern.nyu.edu\n\nwww.sec.gov"], ["Social Security Administration", "www.ssa.gov\n\nftp.ssa.gov"], ["UPS", "www.ups.com"], ["US Postal Service", "www.usps.gov"], ["White Pages Directory", "www.switchboard.com"]]}, {"name": "MAGAZINE", "count": 6, "desc": "Magazines and booksellers he subscribed to", "mode": "open", "cards": [["Consumer Reports", "for 5 year subscription"], ["J.F.Ptak - science books", "1531 33rd. Street NW Georgetown\nWashington, DC 20007\n\n(202) 337-0945  voice\n(202) 337-4922  FAX\n\njfptak@access.digex.net"], ["Mathematical Intelligencer", "Springer-Verlag New York, Inc.\n333 Meadowlands Parkway\nSecaucus, N.J. 07094-1897\n201-348-4033 voice\n201-348-4505 fax\n\n 10-18-96  853214  92287   12-21-96"], ["PC Computing", ""], ["PC MAGAZINE", "2 year\n\n1st. magazine  October 1998\n\nmailed 9-14-98 2 year bill me"], ["PC WORLD", "1 year\n\n1st. magazine  August 1998"]]}, {"name": "INVENTRY", "count": 3, "desc": "Equipment he owned (camera, computer, printer)", "mode": "open", "cards": [["CAMERA - PENTAX", "IQ ZOOM 160 W G\nPURCHASED 10-25-97\nFROM FOX CAMERAS - BALLSTON MALL\n\nPentax - Asahi Optical Co. Ltd.\nC.P.O 895 Tokyo 100-91"], ["Compaq - Computer", ""], ["HP Printer - 890", ""]]}, {"name": "SETUP", "count": 3, "desc": "How he set up the printer to print index cards", "mode": "open", "cards": [["zz - print setup - 5 X 8 index card", "printer setup <=========================\n     landscape:\n          size:  5 X 8  index card\n\npage setup    <=========================\n        header:  NONE\n        footer:  Date:  &d\n   left margin:  0.5\n  right margin:  3.65\n    top margin:  0.5\n bottom margin:  0.5"], ["zz - print setup - 8.5 X 11 LACLEDE Gas", "printer setup <=========================\n      portrait:\n          size:  8.5 X 11  letter\n\npage setup    <=========================\n        header: &f\n        footer: Date: &d   -   Page: &p\n   left margin: 0.50\n  right margin: 3.65\n    top margin: 1.00\n bottom margin  0.00"], ["zz - print setup - 8.5 X 11 paper", "printer setup <=========================\n      portrait:\n          size:  8.5 X 11  letter\n\npage setup    <=========================\n        header: &f\n        footer: Date: &d    -    Page &p\n   left margin: 0.5\n  right margin: 3.65\n    top margin: 0.65\n bottom margin  0.0"]]}, {"name": "COMPUTER", "count": 26, "desc": "His computers, software and internet services", "mode": "titles", "cards": [["Adobe Photoshop", ""], ["AT&T internet", ""], ["Automap", ""], ["Compaq 1680 Presario (laptop)", ""], ["Compaq 1680 Presario (laptop)", ""], ["Delrina Winfax 4.0", ""], ["E-MAIL addresses", ""], ["Excel", ""], ["HP 890C  inkjet printer", ""], ["McAfee", ""], ["Micron - Microtek Scanner", ""], ["Micron - Millennia 450 MAX", ""], ["Micron Additions", ""], ["Micron Electronics", ""], ["Microtek (scanners)", ""], ["Nexcom Technology Inc.", ""], ["PacBell Internet Service", ""], ["PaperPort", ""], ["Photopaint 5.0", ""], ["Project 4.0", ""], ["SYSTEM.INI  [386enh]", ""], ["Test Virus (EICAR.COM)", ""], ["Windows 3.1", ""], ["Windows nt 4.0", ""]]}, {"name": "WORK", "count": 26, "desc": "Consulting agencies and clients", "mode": "titles", "cards": [["Abator", ""], ["Amex Life Assurance", ""], ["Castle Rock Technology", ""], ["Gamma", ""], ["Hitsen", ""], ["IPS Inc. - Eurolink (London)", ""], ["Lenco", ""], ["Malone & Associates", ""], ["Princeton Informatics", ""], ["Purcell - Purcon", ""], ["Rodbard Associates", ""], ["RSA", ""], ["Senior Staffing", ""], ["Sierra Systems", ""], ["Somerset Consulting Group", ""], ["T-Source", ""], ["TASC - The Application Support Co. (Arlington, VA)", ""], ["United Source Services", ""], ["Walker (Walker Interactive Systems)", ""], ["XXCAL Inc.", ""]]}, {"name": "TASC", "count": 28, "desc": "Co-workers and offices at TASC, Arlington, Virginia", "mode": "private"}, {"name": "AAR", "count": 3, "desc": "American Airlines contacts in Tulsa, Oklahoma", "mode": "private"}, {"name": "PHONBOOK", "count": 109, "desc": "His main phone book: friends, family, doctors, shops, motorcycle dealers", "mode": "private"}, {"name": "PHONEOLD", "count": 128, "desc": "Older copy of the phone book", "mode": "private"}, {"name": "OLDPHONE", "count": 22, "desc": "Retired phone book cards", "mode": "private"}, {"name": "OLDOLD", "count": 133, "desc": "Oldest phone book", "mode": "private"}, {"name": "SWEDEN", "count": 7, "desc": "Mark, Emma and Michelle in Järfälla, Sweden, and Swedish friends", "mode": "private"}, {"name": "FINANCES", "count": 20, "desc": "Banks, investments and charge accounts", "mode": "private"}, {"name": "HOUSE", "count": 20, "desc": "His San Pedro townhouse: HOA, utilities, mortgage, escrow", "mode": "private"}, {"name": "REALTORS", "count": 4, "desc": "Realtors and mortgage brokers", "mode": "private"}, {"name": "MEDICAL", "count": 6, "desc": "Doctors", "mode": "private"}, {"name": "KIDJOKES", "count": 15, "desc": "Jokes (clean ones only shown here)", "mode": "open", "cards": [["Why do bees hum?", "They don't know the words."], ["The cowboy riddle", "A cowboy rode into town on Friday. He stayed 3 days, then rode out of town on Friday. How is that possible?\n\n(Answer, not on Frank's card: his horse was named Friday.)"], ["Sick ships", "Sick ships go to the dock."], ["At the doctor", "A man went to the doctor and said he didnt know what was the matter. He said, when I touch my head it hurts, when I touch my foot it hurts, when I touch my chest it hurts. The doctor examined him and found he had a broken finger."]]}],
+  career: [
+    ["Before 1978","L. M. Ericsson AB","Stockholm, Sweden",""],
+    ["Before 1978","Marcol Computer Systems Ltd.","London, England",""],
+    ["Before 1978","Overseas Management Consultants Ltd.","Jakarta, Indonesia",""],
+    ["Before 1978","National Management Services","Los Angeles",""],
+    ["Before 1978","Pacific Telephone","Fullerton, CA",""],
+    ["Before 1978","Computer Sciences Corporation","El Segundo, CA",""],
+    ["Jan–May 1978","Hughes Aircraft Company","","Material control subsystem; a JCL generator for airframe and aircraft parts drawings"],
+    ["Jun 1978–Jul 1979","Pacific Southwest Airways (PSA)","","Retrofitted Eastern Airlines' “fare quote system” into the PSA reservation system"],
+    ["Aug 1979–Nov 1980","Computer Communications Corp.","San Francisco","Built a VM 3705 telecommunications front-end simulator for Bank of America"],
+    ["Dec 1980–Dec 1981","IBM Corporation","","Hardware/software reconfiguration of a government/military satellite-image recovery installation"],
+    ["1982","Northrop Aerospace","","Installed three IMS/DB/DC packages: inventory, cost accounting, shop-floor loading"],
+    ["Jan–Jun 1983","Glendale Federal Savings & Loan","","Programmed an IRS withholding-tax system in CICS"],
+    ["Jul 1983–Jan 1984","Great Western Savings & Loan","","Banking applications in CICS, Assembler and IMS"],
+    ["1984","TRW","","Designed and coded a new IMS inventory-control system"],
+    ["1985–1993","Allied Signal Aerospace","","His longest engagement (9 years): built cost accounting, GL, AR, AP, PO, fixed assets, inventory and progress-billing systems; an IMS e-mail system reaching buyers at 17 locations"],
+    ["1994","American President Lines","","Walker AP/PO/GL/IM support and responsibility reporting"],
+    ["Jan–Apr 1995","Best Western Hotels","","Walker GL support; repaired corrupted data files"],
+    ["May–Jun 1995","Bank of America","","Added new function codes to the Walker RGS compiler"],
+    ["Jul–Sep 1995","Canadian Ministry of Finance","","Installed Walker 16.5"],
+    ["Oct 1995–Feb 1996","Amex Life Assurance","","Converted Walker GL to a PC-based MS Access system"],
+    ["Mar–Oct 1996","Los Angeles Dept. of Water & Power","","Walker AP/PO and IM support"],
+    ["Nov 1996–Jan 1997","Los Angeles Times","","Walker AP/PO support and remote invoicing for contractors"],
+    ["Feb–Mar 1997","Kmart","","Walker GL installation, converted from Oracle"],
+    ["Apr 1997–Jul 1998","FDIC","Washington, DC area","Walker support, REXX dialogs, migration 16.5 → 17.0 (he lived in Arlington, VA; worked through TASC)"],
+    ["Aug 1998–1999+","Laclede Gas","St. Louis, MO","Walker 17.0 installation and support (he kept an apartment downtown)"],
+    ["2002","Almagest Associates (own clients)","Los Angeles area","Still invoicing small computer-support jobs: moving, reconnecting and troubleshooting computers"],
+  ],
+  skills: "COBOL, Assembler, FORTRAN, PL/1, REXX, CLIST · MVS, OS/MVT/MFT, CICS, IMS, DB2/SQL · IBM mainframes and PCs · WALKER financial software",
+  library: [
+    ["AA-001","Not-God: A History of Alcoholics Anonymous","Inscribed"],
+    ["AA-002","The Book That Started It All","“Frank B” ownership mark"],
+    ["AA-003","Twelve Steps and Twelve Traditions","“Frank B” ownership mark"],
+    ["AA-010","Bill W. (Robert Thomsen)","Inscribed to Joe, 9-26-78, from Jean & Arlene; Lillian Lane card inside"],
+    ["AA-012","The Sermon on the Mount (Emmet Fox)","“To Frank…” from Mar, 3-1-84; Pickwick Book Shops bookmark"],
+    ["AA-016","Twelve Steps and Twelve Traditions",""],
+    ["AA-020","The Holy Bible (Self-Pronouncing Red Letter Edition)","1935 Hungarian-inscribed family Bible, Cleveland; passed down to Frank"],
+    ["AA-021","Trails of the Angeles: 100 Hikes in the San Gabriels",""],
+    ["AA-022","Hiking Trails of the Santa Monica Mountains",""],
+    ["LSBC-001","The World of Robert Bateman","Naturalist art"],
+    ["LSBC-002","The Art of Robert Bateman","Naturalist art"],
+    ["ELMC-001","A Midsummer Night's Dream","Media crate"],
+    ["ELMC-002","The Sleeping Beauty","Media crate"],
+  ],
+  advice: [
+    "Don't save string. If you need string, buy it.",
+    "If nothing else works, take a good hot shower.",
+    "Language is more important than numbers.",
+    "Money shouldn't be saved for a rainy day. It should be saved to spend on a beautiful day.",
+    "If you buy a book and feel like making marks in it with a pen or pencil, make them. It's your book.",
+    "Keep the volume down on everything. It's like salt. You can get used to less of it.",
+    "If you own something that is useless but you like it, don't throw it away just because someone keeps asking what you're keeping it for.",
+    "When you cross a street, look both ways even on a one-way street.",
+  ],
+  meddict: [["Artery","the study of paintings"],["Bacteria","a cafeteria's back door"],["Barium","what you do when they die"],["Cat scan","looking for the kitty"],["Coma","a punctuation mark"],["Dilate","to live longer"],["Fester","quicker"],["Grippe","a suitcase"],["Labor pain","getting hurt on the job"],["Morbid","a higher offer"],["Nitrate","lower than the day rate"],["Node","was aware of"],["Outpatient","a sick person who has fainted"],["Post-operative","a letter carrier"],["Recovery room","a place to do upholstery"],["Seizure","a Roman emperor"],["Tablet","a small table"],["Terminal illness","getting sick at the airport"],["Vein","very conceited"]],
+  eco: [["Potio-section","The gentle art of slicing soup."],["Tetrapyloctomy","Splitting hairs four different ways."],["Pylocatabasis","Living on the hairy edge."],["Mechanical-avunculogratulation","A machine for greeting uncles."]],
+  timeline: [
+    ["c. 1850","Family account: his grandfather emigrated from Hungary and settled in Cleveland (date and port still to verify)"],
+    ["1934-12-03","Frank is born"],
+    ["1935","Hungarian-inscribed family Bible, Cleveland (later passed to Frank)"],
+    ["Before 1978","Works abroad: Stockholm (L. M. Ericsson), London, Jakarta; and in Los Angeles and Fullerton"],
+    ["1978-01","Hughes Aircraft: first job on his U.S. consulting résumé"],
+    ["1978-04-12","Sobriety date"],
+    ["1978-06","Pacific Southwest Airways"],
+    ["1978-09-26","Inscription to Joe in the copy of “Bill W.” now in his library"],
+    ["1980–81","IBM"],
+    ["1984-03-01","“To Frank…” from Mar in Emmet Fox's The Sermon on the Mount"],
+    ["1985–1993","Allied Signal Aerospace, his longest engagement"],
+    ["1994–1997","Consulting: American President Lines, Bank of America, Amex Life, LA DWP, LA Times, Kmart"],
+    ["1997–1998","FDIC in the Washington, DC area; lives in Arlington, VA"],
+    ["1998","Laclede Gas in St. Louis. Mark, Emma and Michelle move from Järfälla, Sweden to Wilmington, CA, near Frank"],
+    ["1998-12","Moves into a townhouse in San Pedro"],
+    ["1999-03-14","Types up “The list of things I forgot to tell my kids!” and a joke medical dictionary"],
+    ["2002","Still running Almagest Associates, doing computer-support jobs"],
+    ["2025-04","His books, CDs and media are cataloged into the Eakins Library"],
+    ["2025-10-11","Frank dies at 5:52 PM, age 90, more than 47 years sober"],
+    ["2026","Virtual Basco / BASCO is built in his memory"],
+  ],
+};
+
+/* ---- date helpers ---- */
+const fD = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const fLong = s => fD(s).toLocaleDateString("en-US", {weekday:"long", year:"numeric", month:"long", day:"numeric"});
+function ymd(a, b){ let y = b.getFullYear()-a.getFullYear(), m = b.getMonth()-a.getMonth(), d = b.getDate()-a.getDate();
+  if (d < 0){ m--; d += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); } if (m < 0){ y--; m += 12; } return {y, m, d}; }
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+function frankToday(){
+  const t = new Date(), md = (t.getMonth()+1) + "-" + t.getDate();
+  if (md === "12-3") return `Today is Frank's birthday. He was born ${t.getFullYear() - 1934} years ago.`;
+  if (md === "4-12") return `Today is Frank's sobriety anniversary (April 12, 1978).`;
+  if (md === "10-11") return `Frank died on this day in 2025.`;
+  return "";
+}
+
+C["ABOUT FRANK"] = () => {
+  const age = ymd(fD(F.born), fD(F.died)), sob = ymd(fD(F.sober), fD(F.died)), today = frankToday();
+  return `<div class="title">About Frank Basco · 1934 – 2025</div>
+  ${today ? `<div class="card ok">${esc(today)}</div>` : ""}
+  <div class="card">
+  <b>${esc(F.name)}</b> was a Hungarian-American computer systems consultant, a mathematician at heart, a world traveler and, for more than 47 years, a sober member of Alcoholics Anonymous. He wrote mainframe software for airlines, aerospace companies, banks and government agencies from Stockholm to San Pedro, ran his own consulting company, Almagest Associates, and filled his life with books, music, hiking, motorcycles and bad puns. He was very important to our family, and BASCO is named for him.
+  </div>
+  <div class="card kv">
+    <span>Born</span><span>${esc(fLong(F.born))}</span>
+    <span>Sober since</span><span>${esc(fLong(F.sober))} · ${plural(sob.y,"year")}, ${plural(sob.m,"month")} sober at his passing</span>
+    <span>Died</span><span>${esc(fLong(F.died))} at ${esc(F.diedTime)} · age ${age.y}</span>
+    <span>Son</span><span>Mark J. Basco · granddaughter Michelle</span>
+    <span>Company</span><span>Almagest Associates Inc.</span>
+    <span>Education</span><span>Graduate study toward a master's in mathematics, UCLA and USC</span>
+    <span>Lived</span><span>San Pedro & Wilmington, CA · also Arlington, VA and St. Louis, MO · worked in Sweden, England and Indonesia</span>
+  </div>
+  <div class="note">HIGHLIGHTS</div>
+  <div class="card">
+  · Got sober on April 12, 1978, and started a new career in American consulting that same year.<br>
+  · Wrote the fare-quote system into Pacific Southwest Airways' reservations, consulted for IBM, and spent nine years building systems at Allied Signal Aerospace.<br>
+  · Kept a 22-book AA and spiritual library, including Emmet Fox and his family's 1935 Hungarian Bible.<br>
+  · Owned 230+ CDs, mostly classical and opera, plus Philip Glass, Vangelis, Leonard Cohen and Billy Joel.<br>
+  · Hiked the San Gabriels and Santa Monica Mountains, rode motorcycles, and read the Mathematical Intelligencer.<br>
+  · Kept everything on index cards: ${F.decks.reduce((s,k)=>s+k.count,0)} of them in ${F.decks.length} Cardfile decks.
+  </div>
+  <div class="note">More: ${["FRANK TIMELINE","FRANK CAREER","FRANK FAMILY","FRANK LIBRARY","FRANK MUSIC","CARDFILE","FRANK WISDOM"].map(c => L(c, c.replace("FRANK ","").toLowerCase())).join(" · ")} · or type a question like <i>when was Frank born</i></div>`;
+};
+C.ABOUT = C["ABOUT FRANK"];
+
+C["FRANK TIMELINE"] = () => `<div class="title">Frank's life · timeline</div>` +
+  table(["When","What"], F.timeline, r => [N(/^\d{4}-\d{2}-\d{2}$/.test(r[0]) ? fD(r[0]).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}) : r[0]), esc(r[1])]);
+
+C["FRANK CAREER"] = (arg) => {
+  let rows = F.career; if (arg) rows = rows.filter(r => has(r.join(" "), arg));
+  return `<div class="title">Frank's career${arg ? " · " + esc(arg) : ""}</div>
+  <div class="note">From his own résumé (January 1999) and Almagest invoices (2002). Over 20 years in MIS as a consultant/contractor from 1978 on.</div>
+  ${table(["When","Employer / client","Where","What he did"], rows, r => [esc(r[0]), esc(r[1]), esc(r[2]), esc(r[3])])}
+  <div class="card kv"><span>Skills</span><span>${esc(F.skills)}</span>
+  <span>His company</span><span>Almagest Associates Inc., a Nevada corporation he ran from Los Angeles (named, fittingly, after Ptolemy's great book of astronomy and mathematics)</span>
+  <span>Education</span><span>Studies toward a master's degree in mathematics (UCLA and USC)</span></div>`;
+};
+
+C["FRANK FAMILY"] = () => `<div class="title">Frank's family</div>
+  <div class="card kv">
+    <span>Heritage</span><span>Hungarian-American. Family surname reported as Bacsá (“chief of the shepherds”) — spelling still to verify</span>
+    <span>Roots</span><span>Grandfather settled in Cleveland, Ohio; a 1935 Hungarian-inscribed family Bible comes from there</span>
+    <span>Parents</span><span>Ralph Joseph Basco Sr. and Anna (Diamond) Basco</span>
+    <span>Siblings</span><span>Julia, Betty Ann, Margaret and Ralph Jr. (Ralph Joseph Basco Jr. lived in Valley Springs, CA)</span>
+    <span>Son</span><span>Mark J. Basco, raised in Sweden. In 1998 Mark, his wife Emma and daughter Michelle moved from Järfälla, Sweden to Wilmington, CA, next door to Frank</span>
+    <span>Granddaughter</span><span>Michelle (twins are also mentioned in family notes)</span>
+    <span>Robert (Bob) Eakins</span><span>Kept and cared for Frank's library and collections; the heart of the Frank Basco Project</span>
+    <span>James Eakins</span><span>Documented Frank's collections and built this program</span>
+  </div>
+  <div class="note">Still to verify: whether Frank's mother is the same person as “Julianna Bábel Diamant” named in the Bible notes, and the exact relationships of the twins.</div>`;
+
+C["FRANK LIBRARY"] = () => `<div class="title">Frank's library & collections</div>
+  <div class="note">Eakins Library Catalog Record: Frank Basco AA Collection & Personal Archive · 22 works (AA-001 to AA-022), cataloged April 18, 2025 in Fullerton; kept in Robert Eakins's library in Lomita. Titles below are the ones recovered so far.</div>
+  ${table(["ID","Title","Notes"], F.library, r => [esc(r[0]), esc(r[1]), esc(r[2])])}
+  <div class="card">AA-001 to AA-019 cover recovery, AA history and spirituality (Emmet Fox especially); AA-020 is the family Bible; AA-021 and AA-022 are hiking guides. Other books in his crates touched on Jungian psychology, mythology and folklore, poetry, Kurt Vonnegut, mathematics and Los Angeles history. His copy of <i>The White Stag</i> is inscribed “To Frank Basco from your…”. His cardfile shows subscriptions to the <i>Mathematical Intelligencer</i>, <i>Consumer Reports</i> and PC magazines, and a Georgetown dealer in antique science books.</div>
+  <div class="note">See also ${L("FRANK MUSIC","his music")} and ${L("CARDFILE","his cardfile")}.</div>`;
+
+C["FRANK MUSIC"] = () => `<div class="title">Frank's music</div>
+  <div class="card">More than 230 CDs, analyzed as one collection in May 2025. Classical music dominates, especially Romantic repertoire and opera, with jazz, world/folk, rock/pop and ambient/electronic alongside. Names he came back to again and again: <b>Philip Glass, Vangelis, Mozart, Beethoven, Leonard Cohen, Billy Joel</b> and <b>Mannheim Steamroller</b>. Most of it comes from the 1980s–1990s CD era, from late-1960s recordings to a 2008 reissue. His media crate also held <i>A Midsummer Night's Dream</i> and <i>The Sleeping Beauty</i>: Shakespeare, ballet and the performing arts.</div>
+  <div class="note">A music box man's friend would approve: try ${L("TUNE MOZART","Mozart")} or ${L("TUNE BEETHOVEN","Beethoven")} in BASCO.</div>`;
+
+C["FRANK WISDOM"] = () => `<div class="title">Frank's wisdom & humor</div>
+  <div class="note">FROM “THE LIST OF THINGS I FORGOT TO TELL MY KIDS!” (saved Sunday, March 14, 1999; a selection — the author isn't named in his file)</div>
+  <div class="card">${F.advice.map(a => "· " + esc(a)).join("<br>")}</div>
+  <div class="note">HIS “MEDICAL DICTIONARY” (same day)</div>
+  ${table(["Word","Frank's definition"], F.meddict, r => [esc(r[0]), esc(r[1])])}
+  <div class="note">WORDS HE COPIED FROM UMBERTO ECO'S <i>FOUCAULT'S PENDULUM</i></div>
+  ${table(["Word","Meaning"], F.eco, r => [esc(r[0]), esc(r[1])])}
+  <div class="note">More: ${L("CARDFILE KIDJOKES","his joke cards")}</div>`;
+C["FRANK JOKES"] = () => C.CARDFILE("KIDJOKES");
+
+C.CARDFILE = (arg) => {
+  if (arg) {
+    const k = F.decks.find(x => norm(x.name) === norm(arg)) || F.decks.find(x => has(x.name + " " + x.desc, arg));
+    if (!k) return `<div class="note bad">No deck called "${esc(arg)}". ${L("CARDFILE","See all decks")}</div>`;
+    let h = `<div class="title">Cardfile · ${esc(k.name)}.CRD (${k.count} cards)</div><div class="note">${esc(k.desc)}</div>`;
+    if (k.mode === "private") return h + `<div class="card dim">This deck holds private contact, financial or medical details, so it is kept out of the public program. The original is preserved in the family archive.</div>`;
+    if (k.mode === "titles") return h + `<div class="card">${k.cards.map(c => "· " + esc(c[0])).join("<br>")}</div>`;
+    return h + k.cards.map(c => `<div class="card"><div class="dim">${esc(c[0])}</div>${c[1] ? `<div style="white-space:pre-wrap;margin-top:4px">${esc(c[1])}</div>` : ""}</div>`).join("");
+  }
+  return `<div class="title">Frank's Cardfile · ${F.decks.length} decks</div>
+  <div class="note">Frank kept his life on Windows Cardfile index cards (.CRD), 1996–2002: phone books, travel, computers, work, jokes. Click a deck. Private decks show only what they were for.</div>
+  ${table(["Deck","Cards","What's in it","View"], F.decks, k => [L("CARDFILE " + k.name, k.name), N(k.count), esc(k.desc), k.mode === "private" ? '<span class="dim">private</span>' : k.mode === "titles" ? "list" : "cards"])}
+  <div class="note">Also in his files: his 1999 résumé (${L("FRANK CAREER","career")}), his advice and humor (${L("FRANK WISDOM","wisdom")}), airport-code and air-charter lists, and Almagest letterhead, business cards and invoices.</div>`;
+};
+
+/* ---- questions about Frank ---- */
+const FRANK_TOPICS = [
+  [/\b(born|birth|birthday|age|old)\b/, () => C["ABOUT FRANK"]()],
+  [/\b(sober|sobriety|aa|alcoholics|recovery|anniversary|clean)\b/, () => `<div class="title">Frank's sobriety</div><div class="card kv"><span>Sobriety date</span><span>${esc(fLong(F.sober))}</span><span>At his passing</span><span>${(s => `${plural(s.y,"year")}, ${plural(s.m,"month")} and ${plural(s.d,"day")}`)(ymd(fD(F.sober), fD(F.died)))} sober</span></div><div class="card">His AA library documents a long engagement with AA history, the Twelve Steps, service and spiritual reading, especially Emmet Fox. His phone book even lists an “AA baby”: someone he sponsored.</div><div class="note">${L("FRANK LIBRARY","See his AA library")}</div>`],
+  [/\b(die|died|death|passed|pass away|passing|funeral|when did he)\b/, () => C["ABOUT FRANK"]()],
+  [/\b(work|worked|job|jobs|career|resume|employer|consult\w*|programm\w*|ibm|psa|airline|allied|northrop|trw|hughes|laclede|fdic|walker|cobol|mainframe|tasc|skills)\b/, (q) => { const m = q.match(/\b(ibm|psa|allied|northrop|trw|hughes|laclede|fdic|kmart|amex)\b/i); return C["FRANK CAREER"](m ? m[1] : ""); }],
+  [/\b(almagest|company|business)\b/, () => C["FRANK CAREER"]()],
+  [/\b(family|son|mark|emma|michelle|granddaughter|grandchild|brother|sister|ralph|mother|mom|father|dad|parents|anna|julia|betty|margaret|robert|bob|james|hungar\w*|cleveland|heritage|twins)\b/, () => C["FRANK FAMILY"]()],
+  [/\b(book|books|library|read|reading|bible|emmet|fox|hike|hiking|trails|bateman|catalog)\b/, () => C["FRANK LIBRARY"]()],
+  [/\b(music|cd|cds|opera|classical|glass|vangelis|cohen|joel|mozart|beethoven|songs|listen)\b/, () => C["FRANK MUSIC"]()],
+  [/\b(advice|wisdom|kids|sayings|said|quote|quotes|eco|foucault|dictionary)\b/, () => C["FRANK WISDOM"]()],
+  [/\b(joke|jokes|funny|humor|laugh)\b/, () => C.CARDFILE("KIDJOKES")],
+  [/\b(card|cards|cardfile|phone ?book|rolodex)\b/, () => C.CARDFILE("")],
+  [/\b(timeline|history|life|when|year|years)\b/, () => C["FRANK TIMELINE"]()],
+  [/\b(live|lived|home|house|where|sweden|stockholm|san pedro|wilmington|st\.? louis|arlington|places|travel)\b/, () => C["FRANK TIMELINE"]()],
+  [/\b(motorcycle|motorcycles|camera|computer|computers|hobby|hobbies|interests|math|mathematics)\b/, () => C["ABOUT FRANK"]()],
+];
+C.FRANK = (arg) => {
+  const q = " " + String(arg || "").toLowerCase().replace(/[’'`?.!,]/g, " ") + " ";
+  if (!arg || !String(arg).trim()) return C["ABOUT FRANK"]();
+  for (const [re, fn] of FRANK_TOPICS) if (re.test(q)) return fn(q);
+  const hits = frankSearch(arg);
+  return hits || C["ABOUT FRANK"]();
+};
+function frankSearch(q){
+  const n = norm(q); if (n.length < 3) return null;
+  const rows = [
+    ...F.timeline.map(r => ["Timeline", r[0], r[1], "FRANK TIMELINE"]),
+    ...F.career.map(r => ["Career", r[0], `${r[1]}${r[2] ? " (" + r[2] + ")" : ""}${r[3] ? ": " + r[3] : ""}`, "FRANK CAREER"]),
+    ...F.library.map(r => ["Library", r[0], r[1] + (r[2] ? " — " + r[2] : ""), "FRANK LIBRARY"]),
+    ...F.decks.flatMap(k => (k.cards || []).map(c => ["Cardfile " + k.name, c[0], c[1].split("\n")[0], "CARDFILE " + k.name])),
+  ].filter(r => has(r[1] + " " + r[2], q));
+  if (!rows.length) return null;
+  return `<div class="title">Frank's archive · ${esc(q)}</div>` + table(["Section","Item","Detail"], rows, r => [L(r[3], r[0]), esc(r[1]), esc(r[2])]);
+}
+const FRANK_Q = /\b(franks?|francis|basco s|who was basco|sober|sobriety|almagest|cardfile|his life|in memory)\b/;
+
 /* ---------- plain-English questions ---------- */
 const STOP = new Set("whats isnt arent dont doesnt theres heres any some got stuff things what which who where how do does did i we you our my me us have has got is are was the a an of for in on to show list find give tell all every any please can could would should let see get look up about that this it its with any".split(" "));
 function intent(q){
@@ -494,6 +738,7 @@ function intent(q){
   const tuneText = () => { if (quoted) return quoted; const w = q.toLowerCase().replace(/[?.!,]/g, " ").split(/\s+/).filter(Boolean); while (w.length && (STOP.has(w[0]) || KW.test(w[0]))) w.shift(); return w.join(" "); };
   const rest = () => quoted || q.toLowerCase().replace(/[?.!,]/g, " ").split(/\s+/).filter(w => w && !STOP.has(w) &&
      !/^(stock|inventory|hand|tune|tunes|song|plays?|playing|sankyo|number|movement|replacement|ebay|listed|listing|listings|code|stamped|tmc|item|items)$/.test(w)).join(" ");
+  if (FRANK_Q.test(t)) return C.FRANK(q);
   if (skn) return C.CODE(skn);
   if (code && !/\bebay\b/.test(t)) return C.TMC(code);
   if (/\b(help|how do i use|instructions|what can you)\b/.test(t)) return C.HELP();
@@ -522,6 +767,7 @@ function intent(q){
 
 function search(q){
   if (q.trim().split(/\s+/).length >= 2) { const r = intent(q); if (r) return r; }
+  if (/^(frank|francis|almagest|sober|sobriety|biography|bio)$/i.test(q.trim())) return C.FRANK(q.trim().toLowerCase() === "almagest" ? "almagest" : "");
   const code = q.toUpperCase();
   if (tmcRe.test(code) && !sankyoRe.test(code)) return C.TMC(code);
   if (sankyoRe.test(code)) return C.CODE(code);
@@ -533,13 +779,14 @@ function search(q){
   if (tm.length) return C["SHOW ALL TMC"](q);
   const eb = D.ebay.filter(e => has(e[1], q));
   if (eb.length) return C.EBAY(q);
+  const fr = frankSearch(q); if (fr) return fr;
   return `<div class="title">${esc(q)}</div><div class="note bad">Nothing found. Type HELP to see what BASCO understands.</div>`;
 }
 
 /* ---------- command line ---------- */
 let pending = null; const hist = []; let hp = 0;
 function ask(cmd, prompt){ pending = cmd; $("#ask").textContent = prompt; $("#cmd").focus(); return null; }
-const MENU = {"1":"SHOW STOCK","2":"SHOW ALL TMC","3":"TMC","4":"MATCH TMC TUNES","5":"TUNE","6":"CODE","7":"EBAY","8":"EBAY ENDING","9":"NOT ON EBAY","0":"SHEETS","S":"STOCK","P":"PARTS","X":"EXPORT","?":"HELP","L":"LISTEN","U":"100 NOTE","M":"SPECS","V":"SUPPLIERS"};
+const MENU = {"1":"SHOW STOCK","2":"SHOW ALL TMC","3":"TMC","4":"MATCH TMC TUNES","5":"TUNE","6":"CODE","7":"EBAY","8":"EBAY ENDING","9":"NOT ON EBAY","0":"SHEETS","S":"STOCK","P":"PARTS","X":"EXPORT","?":"HELP","L":"LISTEN","U":"100 NOTE","M":"SPECS","V":"SUPPLIERS","A":"ABOUT FRANK","T":"FRANK TIMELINE","R":"FRANK CAREER","Y":"FRANK FAMILY","B":"FRANK LIBRARY","C":"FRANK MUSIC","K":"CARDFILE","W":"FRANK WISDOM"};
 
 function run(raw){
   let input = String(raw || "").trim();
@@ -550,6 +797,7 @@ function run(raw){
   else {
     if (MENU[input.toUpperCase()]) input = MENU[input.toUpperCase()];
     const U = input.toUpperCase();
+    if (U === "F") { ask("FRANK", "ASK ANYTHING ABOUT FRANK (e.g. when was he born, where did he work, his family):"); return; }
     if (["TMC","TUNE","CODE"].includes(U)) { html = C[U](""); if (html == null) return; }
     const key = Object.keys(C).sort((a,b) => b.length - a.length).find(k => U === k || U.startsWith(k + " "));
     if (key) html = C[key](input.slice(key.length).trim());
@@ -598,12 +846,14 @@ $("#out").addEventListener("input", e => {
 const units = D.stock.reduce((s,r)=>s+(+r[1]||0),0);
 $("#stats").innerHTML = `${D.sheets.length} TABS · ${D.s18.length} SANKYO TUNES · ${D.cyl.length} STAMPED CODES<br>${D.cat.length} TMC CATALOG · ${units} UNITS IN STOCK · ${D.ebay.length} EBAY`;
 const bootText = [
-  "BASCO MUSIC BOX REFERENCE SYSTEM  v1.2",
+  "BASCO MUSIC BOX REFERENCE SYSTEM  v1.3",
   `LOADING SANKYO TUNE INDEX ......... ${D.s18.length} RECORDS`,
   `LOADING TMC CATALOG & STOCK ....... ${D.cat.length + D.stock.length + D.koji.length} RECORDS`,
   `LOADING ORPHEUS SOUND SAMPLES ..... ${Object.values(D.bmb).reduce((s,b)=>s+b.snd.length,0)} FILES`,
   `LOADING EBAY LISTINGS ............. ${D.ebay.length} RECORDS`,
   `LOADING FULL SPREADSHEET .......... ${D.sheets.length} TABS`,
+  `LOADING FRANK BASCO ARCHIVE ....... ${F.decks.reduce((s,k)=>s+k.count,0)} CARDS`,
+  "IN MEMORY OF FRANK BASCO · 1934 - 2025",
   "SYSTEM READY.",
 ];
 let started = false, li = 0;
